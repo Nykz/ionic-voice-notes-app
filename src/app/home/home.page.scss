@@ -1,0 +1,337 @@
+.recording-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(100vh - 120px);
+  padding: 3rem 1.5rem 2rem;
+}
+
+.waveform-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.waveform-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  height: 100px;
+  justify-content: center;
+}
+
+.waveform-bar {
+  width: 4px;
+  background: linear-gradient(180deg, var(--app-accent-purple) 0%, var(--app-accent-violet) 100%);
+  border-radius: 3px;
+  box-shadow: 0 0 14px rgba(var(--ion-color-primary-rgb), 0.35);
+  transition: height 0.15s ease-out;
+}
+
+.waveform-label {
+  font-size: 0.8rem;
+  opacity: 0.45;
+  margin: 0;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--app-accent-light);
+}
+
+.record-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.record-button {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: none;
+  background: var(--app-gradient-primary);
+  color: white;
+  font-size: 2.8rem;
+  cursor: pointer;
+  box-shadow: 0 10px 32px rgba(var(--ion-color-primary-rgb), 0.28);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.record-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status-text {
+  text-align: center;
+}
+
+.status-heading {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--app-text-primary);
+}
+
+.status-subtext {
+  margin: 0;
+  opacity: 0.55;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  color: var(--app-text-secondary);
+}
+
+/* Transcript Card */
+.transcript-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  border-radius: var(--app-border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--app-shadow-lg);
+  --background: var(--app-bg-primary);
+}
+
+.transcript-content {
+  padding: 1.5rem;
+  background: var(--app-gradient-card);
+}
+
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.transcript-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--app-accent-purple);
+  opacity: 0.85;
+}
+
+.transcript-text {
+  margin: 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  color: var(--app-text-primary);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.transcript-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+
+  ion-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 0.85rem;
+    opacity: 0.2;
+    color: var(--app-accent-light);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--app-accent-light);
+    font-weight: 500;
+  }
+}
+
+/* Notes List Container */
+.notes-list-container {
+  padding: 1.5rem 1rem;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  padding-top: 0.25rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--app-text-primary);
+  }
+}
+
+.notes-count {
+  font-size: 0.8rem;
+  padding: 0.5rem 0.85rem;
+  font-weight: 700;
+  background: var(--app-gradient-primary);
+}
+
+.notes-empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  opacity: 0.5;
+
+  ion-icon {
+    font-size: 3.8rem;
+    display: block;
+    margin-bottom: 1.25rem;
+    opacity: 0.25;
+    color: var(--app-accent-light);
+  }
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--app-text-secondary);
+}
+
+.empty-subtitle {
+  margin: 0.65rem 0 0 0;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  color: var(--app-text-tertiary);
+}
+
+/* Cards */
+ion-card {
+  --background: var(--app-bg-primary);
+  --ion-card-background: var(--app-bg-primary);
+  border-radius: var(--app-border-radius-xl);
+}
+
+ion-card ion-card-content {
+  background: var(--app-gradient-card);
+  color: var(--app-text-primary);
+}
+
+ion-card-content p {
+  color: var(--app-text-primary);
+}
+
+/* Buttons */
+button:active {
+  transform: scale(0.92) !important;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* List items */
+ion-item {
+  --background: var(--app-bg-primary);
+  --border-radius: var(--app-border-radius-lg);
+  --color: var(--app-text-primary);
+  --min-height: 80px;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(var(--ion-color-primary-rgb), 0.06);
+}
+
+.dark ion-item {
+  --background: var(--app-bg-light);
+  --color: var(--app-text-primary);
+}
+
+.note-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.note-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.08), rgba(var(--ion-color-secondary-rgb, 168, 85, 247), 0.08));
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+
+  ion-icon {
+    font-size: 1.3rem;
+    color: var(--app-accent-purple);
+  }
+}
+
+.note-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-title {
+  margin: 0 0 0.25rem 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--app-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-date {
+  margin: 0 0 0.35rem 0;
+  opacity: 0.5;
+  font-size: 0.8rem;
+  color: var(--app-text-secondary);
+}
+
+.note-preview {
+  margin: 0;
+  opacity: 0.65;
+  font-size: 0.9rem;
+  color: var(--app-text-tertiary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Badge */
+ion-badge {
+  font-weight: 700;
+  background: var(--app-gradient-primary) !important;
+  color: var(--ion-color-primary-contrast);
+}
+
+/* List */
+ion-list {
+  padding: 0;
+  margin: 0;
+}
+
+@keyframes wave {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scaleY(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+

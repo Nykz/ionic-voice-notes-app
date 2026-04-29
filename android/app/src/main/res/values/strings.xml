@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">speech-recognition</string>
+    <string name="title_activity_main">speech-recognition</string>
+    <string name="package_name">com.technyks.speechRecognition</string>
+    <string name="custom_url_scheme">com.technyks.speechRecognition</string>
+</resources>

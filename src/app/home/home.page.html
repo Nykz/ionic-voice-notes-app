@@ -1,0 +1,114 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Voice Notes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="icon-btn" fill="clear" (click)="toggleView()" aria-label="Toggle list">
+        <ion-icon [name]="showList() ? 'mic' : 'list'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (!showList()) {
+    <div class="recording-container">
+      <!-- Waveform - Top Section -->
+      <div class="waveform-section">
+        <div class="waveform-container">
+          @for (bar of waveformBars(); track $index) {
+            <div class="waveform-bar"
+              [style.height.%]="bar.height"
+              [style.animation]="speech.isListening() ? 'wave 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite' : 'none'">
+            </div>
+          }
+        </div>
+        <p class="waveform-label">Audio Input</p>
+      </div>
+
+      <!-- Record Button - Center -->
+      <div class="record-section">
+        <button class="record-button" (click)="toggle()"
+                [disabled]="!speech.isSupported()"
+                [style.transform]="speech.isListening() ? 'scale(0.92)' : 'scale(1)'"
+                [style.box-shadow]="speech.isListening() ? '0 0 50px rgba(var(--ion-color-secondary-rgb), 0.6), inset 0 0 20px rgba(0,0,0,0.15)' : '0 10px 32px rgba(var(--ion-color-primary-rgb), 0.35)'">
+          <ion-icon [name]="speech.isListening() ? 'stop' : 'mic'"></ion-icon>
+        </button>
+
+        <!-- Status Text -->
+        <div class="status-text">
+          <h1 class="status-heading">
+            @if (speech.isListening()) {
+              Recording...
+            } @else {
+              Tap to Record
+            }
+          </h1>
+          <p class="status-subtext">
+            @if (speech.isSupported()) {
+              Speak naturally and clearly
+            } @else {
+              Speech recognition unavailable
+            }
+          </p>
+        </div>
+      </div>
+
+      <!-- Transcript Card - Bottom -->
+      <ion-card class="transcript-card">
+        <ion-card-content class="transcript-content">
+          <div class="transcript-header">
+            <h4 class="transcript-label">Live Transcript</h4>
+            @if (speech.transcript()) {
+              <ion-button fill="solid" size="small" color="primary" (click)="saveNote()">
+                <ion-icon name="save" slot="start"></ion-icon>
+                Save
+              </ion-button>
+            }
+          </div>
+          @if (speech.transcript()) {
+            <p class="transcript-text">{{ speech.transcript() }}</p>
+          } @else {
+            <div class="transcript-empty">
+              <ion-icon name="chatbubble-outline"></ion-icon>
+              <p>Start speaking to see transcription</p>
+            </div>
+          }
+        </ion-card-content>
+      </ion-card>
+    </div>
+  } @else {
+    <div class="notes-list-container">
+      <div class="notes-header">
+        <h2>Saved Notes</h2>
+        <ion-badge color="primary" class="notes-count">{{ savedNotes().length }}</ion-badge>
+      </div>
+
+      @if (savedNotes().length === 0) {
+        <div class="notes-empty">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <p class="empty-title">No notes yet</p>
+          <p class="empty-subtitle">Tap the mic to create your first voice note</p>
+        </div>
+      } @else {
+        <ion-list>
+          @for (note of savedNotes(); track note.id) {
+            <ion-item class="note-item">
+              <div class="note-icon-container">
+                <ion-icon name="mic"></ion-icon>
+              </div>
+              <div class="note-content">
+                <h3 class="note-title">{{ note.title || 'Untitled Note' }}</h3>
+                <p class="note-date">{{ note.timestamp | date:'short' }}</p>
+                <p class="note-preview">{{ note.content.substring(0, 100) }}{{ note.content.length > 100 ? '...' : '' }}</p>
+              </div>
+              <ion-button fill="clear" (click)="deleteNote(note.id); $event.stopPropagation();">
+                <ion-icon name="trash" color="danger" slot="icon-only"></ion-icon>
+              </ion-button>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    </div>
+  }
+</ion-content>
+

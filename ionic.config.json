@@ -1,0 +1,7 @@
+{
+  "name": "speech-recognition",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

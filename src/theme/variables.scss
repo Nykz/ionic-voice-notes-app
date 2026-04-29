@@ -1,0 +1,106 @@
+:root {
+  // ========== LIGHT MODE COLORS ==========
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #1f2937;
+  --ion-text-color-rgb: 31, 41, 55;
+
+  // ========== PRIMARY - VIBRANT PURPLE ==========
+  --ion-color-primary: #7c3aed;
+  --ion-color-primary-rgb: 124, 58, 237;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6d28d9;
+  --ion-color-primary-tint: #8b5cf6;
+
+  // ========== SECONDARY - BRIGHT VIOLET ==========
+  --ion-color-secondary: #a855f7;
+  --ion-color-secondary-rgb: 168, 85, 247;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #9333ea;
+  --ion-color-secondary-tint: #b06bf9;
+
+  // ========== TERTIARY - INDIGO ==========
+  --ion-color-tertiary: #6366f1;
+  --ion-color-tertiary-rgb: 99, 102, 241;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #4f46e5;
+  --ion-color-tertiary-tint: #818cf8;
+
+  // ========== SUCCESS - EMERALD ==========
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #059669;
+  --ion-color-success-tint: #31c48d;
+
+  // ========== WARNING - AMBER ==========
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d97706;
+  --ion-color-warning-tint: #fbbf24;
+
+  // ========== DANGER - ROSE ==========
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #dc2626;
+  --ion-color-danger-tint: #f87171;
+
+  // ========== LIGHT - OFF-WHITE ==========
+  --ion-color-light: #f8f9fa;
+  --ion-color-light-rgb: 248, 249, 250;
+  --ion-color-light-contrast: #1f2937;
+  --ion-color-light-contrast-rgb: 31, 41, 55;
+  --ion-color-light-shade: #e5e7eb;
+  --ion-color-light-tint: #f3f4f6;
+
+  // ========== MEDIUM - NEUTRAL GRAY ==========
+  --ion-color-medium: #6b7280;
+  --ion-color-medium-rgb: 107, 114, 128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #4b5563;
+  --ion-color-medium-tint: #9ca3af;
+
+  // ========== DARK - CHARCOAL ==========
+  --ion-color-dark: #1f2937;
+  --ion-color-dark-rgb: 31, 41, 55;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #111827;
+  --ion-color-dark-tint: #374151;
+
+  // ========== CUSTOM APP THEME VARIABLES ==========
+  // Primary Gradient
+  --app-gradient-primary: linear-gradient(135deg, #7c3aed, #a855f7);
+  --app-gradient-header: linear-gradient(90deg, #7c3aed 0%, #6366f1 100%);
+  --app-gradient-card: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+
+  // Colors - Light Mode
+  --app-text-primary: #1f2937;
+  --app-text-secondary: #6b7280;
+  --app-text-tertiary: #4b5563;
+  --app-bg-primary: #ffffff;
+  --app-bg-secondary: #faf5ff;
+  --app-bg-light: #f8f9fa;
+  --app-accent-purple: #7c3aed;
+  --app-accent-violet: #a855f7;
+  --app-accent-light: #d8b4fe;
+
+  // Spacing
+  --app-border-radius: 8px;
+  --app-border-radius-lg: 14px;
+  --app-border-radius-xl: 20px;
+  --app-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --app-shadow-md: 0 4px 12px rgba(124, 58, 237, 0.12);
+  --app-shadow-lg: 0 8px 28px rgba(124, 58, 237, 0.12);
+  --app-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
